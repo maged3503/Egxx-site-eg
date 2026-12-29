@@ -21,9 +21,12 @@ export default function TradingViewChart({ symbol }: { symbol: string }) {
       theme: "dark",
       style: "1",
       locale: "ar",
+      timezone: "Africa/Cairo",
       backgroundColor: "rgba(15, 23, 42, 1)",
       hide_side_toolbar: false,
       allow_symbol_change: false,
+      enable_publishing: false,
+      withdateranges: true,
       studies: ["STD;RSI", "STD;MACD"],
       autosize: true,
     });
@@ -34,5 +37,5 @@ export default function TradingViewChart({ symbol }: { symbol: string }) {
     };
   }, [symbol]);
 
-  return <div ref={ref} className="h-full w-full" />;
+  return <div ref={ref} className="tradingview-widget-container h-full min-h-[420px] w-full" />;
 }

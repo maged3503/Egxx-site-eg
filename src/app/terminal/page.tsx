@@ -1,11 +1,10 @@
 import Link from "next/link";
 import Chat from "@/components/Chat";
 import MarketDepth from "@/components/MarketDepth";
-import TerminalChart from "@/components/TerminalChart";
 import TerminalList from "@/components/TerminalList";
 import TradingViewChart from "@/components/TradingViewChart";
 import { Badge, Unavailable } from "@/components/ui";
-import { getHistory, getIndices, getStocks } from "@/lib/market";
+import { getIndices, getStocks } from "@/lib/market";
 import { analyze } from "@/lib/analysis";
 import { compact, pct, price, tone } from "@/lib/format";
 
@@ -18,7 +17,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   if (!stocks.length) return <Unavailable />;
   const byValue = [...stocks].sort((a, b) => b.value - a.value);
   const s = stocks.find((x) => x.symbol === symbol?.toUpperCase()) ?? byValue[0];
-  const candles = await getHistory(s.symbol);
   const a = analyze(s);
   const tape = [
     ...indices.map((i) => ({ t: i.name, v: `${price(i.value)} (${pct(i.change)})`, c: i.change })),
@@ -39,11 +37,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
             <div><h1 className="text-xl font-black">{s.symbol} <Badge v={a.verdict} /></h1><p className="text-sm text-slate-400">{s.name}</p></div>
             <div className="text-left"><div className="text-2xl font-black">{price(s.close)} <span className="text-xs text-slate-400">ج.م</span></div><div dir="ltr" className={tone(s.change)}>{pct(s.change)}</div></div>
           </div>
-          {candles.length > 30 ? <TerminalChart candles={candles} /> : (
-            <div className="card h-[520px] !p-2" aria-label={`الشارت التفاعلي لسهم ${s.symbol}`}>
-              <TradingViewChart symbol={s.symbol} />
-            </div>
-          )}
+          <div className="card h-[520px] !p-2" aria-label={`شارت TradingView التفاعلي لسهم ${s.symbol}`}>
+            <TradingViewChart symbol={s.symbol} />
+          </div>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
             {stats.map(([l, v]) => <div key={l} className="card !p-3"><div className="text-xs text-slate-400">{l}</div><div className="font-bold">{v}</div></div>)}
           </div>

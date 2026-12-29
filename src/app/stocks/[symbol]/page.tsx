@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Chart from "@/components/Chart";
 import MarketDepth from "@/components/MarketDepth";
 import TradingViewChart from "@/components/TradingViewChart";
 import { Badge, Unavailable } from "@/components/ui";
-import { getHistory, getStock, getStocks } from "@/lib/market";
+import { getStock, getStocks } from "@/lib/market";
 import { analyze } from "@/lib/analysis";
 import { compact, pct, price, tone } from "@/lib/format";
 
@@ -18,7 +17,6 @@ export default async function Page({ params }: { params: Promise<{ symbol: strin
     notFound();
   }
   const a = analyze(s);
-  const candles = await getHistory(s.symbol);
   const stats = [
     ["الافتتاح", price(s.open)], ["أعلى اليوم", price(s.high)], ["أدنى اليوم", price(s.low)], ["حجم التداول", compact(s.volume)],
     ["قيمة التداول", compact(s.value)], ["القيمة السوقية", compact(s.marketCap)], ["مضاعف الربحية", s.pe?.toFixed(2) ?? "—"], ["مضاعف القيمة الدفترية", s.pb?.toFixed(2) ?? "—"],
@@ -34,11 +32,9 @@ export default async function Page({ params }: { params: Promise<{ symbol: strin
         <Link className="btn" href={`/alerts?symbol=${s.symbol}`}>🔔 تنبيه سعر</Link>
         <Link className="rounded-xl border border-white/15 px-5 py-2.5 font-bold" href={`/portfolio?symbol=${s.symbol}`}>+ للمحفظة</Link>
       </div>
-      {candles.length ? <Chart candles={candles} /> : (
-        <div className="card h-[520px] !p-2" aria-label={`الشارت التفاعلي لسهم ${s.symbol}`}>
-          <TradingViewChart symbol={s.symbol} />
-        </div>
-      )}
+      <div className="card h-[520px] !p-2" aria-label={`شارت TradingView التفاعلي لسهم ${s.symbol}`}>
+        <TradingViewChart symbol={s.symbol} />
+      </div>
       <MarketDepth symbol={s.symbol} close={s.close} />
       <div className="grid gap-4 md:grid-cols-2">
         <section className="card">
