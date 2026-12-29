@@ -71,11 +71,11 @@ export default function MarketDepth({ symbol, close }: { symbol: string; close: 
 
       <div className="grid gap-4 px-4 pb-4 md:grid-cols-2">
         <div>
-          <h3 className="mb-2 flex items-center justify-between text-sm font-bold text-rose-400"><span>أوامر البيع</span><span className="text-xs font-normal text-slate-400">الأول = أفضل بيع</span></h3>
+          <h3 className="mb-2 text-sm font-bold text-rose-400">أوامر البيع</h3>
           <Rows items={asks} side="ask" />
         </div>
         <div>
-          <h3 className="mb-2 flex items-center justify-between text-sm font-bold text-emerald-400"><span>أوامر الشراء</span><span className="text-xs font-normal text-slate-400">الأول = أفضل شراء</span></h3>
+          <h3 className="mb-2 text-sm font-bold text-emerald-400">أوامر الشراء</h3>
           <Rows items={bids} side="bid" />
         </div>
       </div>
